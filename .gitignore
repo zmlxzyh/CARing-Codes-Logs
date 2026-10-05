@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+!Our-Logs/*.log
+wandb/
+models/*
+!models/.gitkeep
+output/
+results/
+checkpoints/*
+!checkpoints/.gitkeep
+data/**
+!data/**/
+!data/**/.gitkeep

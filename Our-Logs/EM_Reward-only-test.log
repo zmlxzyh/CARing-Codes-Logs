@@ -1,0 +1,545 @@
+Starting EHR Stage 2 multi-CoT evaluation
+checkpoint=[REDACTED_PATH]
+data_dir=[REDACTED_PATH] prefix=mimic3_icd split=test
+gpus=0,1,2,3 nproc=4 run_id=7063960dda4a490d99e15b8e9fab860b
+result_dir=[REDACTED_PATH]
+cot_backend=vLLM rollouts=16 cot_batch=64 temperature=1.0 top_p=1.0 gpu_memory_utilization=0.90 max_num_seqs=512 enforce_eager=True
+beam_backend=Transformers initial_beams_per_cot=40 configured_beam_batch=4 hypothesis_budget=160 adaptive=True ks=10,20,30,40
+visit_chunk_size=16 cuda_alloc_conf=expandable_segments:True
+fusion=logsumexp,rrf rrf_k=1 length_penalty=0.0
+context=2048 max_reasoning_tokens=1024
+sample=-1 preflight_samples=100 seed=42
+warning=existing multi-CoT result files for split=test will be updated in place
+Starting rank 0 on physical GPU 0
+Starting rank 1 on physical GPU 1
+Starting rank 2 on physical GPU 2
+Starting rank 3 on physical GPU 3
+Waiting for 4 rank process(es)...
+[REDACTED_PATH]:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[REDACTED_PATH]:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[REDACTED_PATH]:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[REDACTED_PATH]:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+
+  0%|          | 0/1714 [00:00<?, ?it/s]
+  3%|▎         | 50/1714 [00:00<00:03, 496.62it/s]
+  7%|▋         | 119/1714 [00:00<00:02, 604.44it/s]
+ 11%|█         | 185/1714 [00:00<00:02, 627.93it/s]
+ 14%|█▍        | 248/1714 [00:00<00:02, 622.25it/s]
+ 18%|█▊        | 311/1714 [00:00<00:02, 587.26it/s]
+ 22%|██▏       | 380/1714 [00:00<00:02, 618.42it/s]
+ 26%|██▋       | 451/1714 [00:00<00:01, 645.16it/s]
+ 30%|███       | 516/1714 [00:01<00:04, 273.36it/s]
+ 33%|███▎      | 565/1714 [00:01<00:03, 300.46it/s]
+ 36%|███▋      | 622/1714 [00:01<00:03, 348.39it/s]
+ 40%|████      | 687/1714 [00:01<00:02, 409.57it/s]
+ 44%|████▎     | 748/1714 [00:01<00:02, 453.78it/s]
+  0%|          | 0/1714 [00:00<?, ?it/s]
+ 48%|████▊     | 821/1714 [00:01<00:01, 520.19it/s]
+  0%|          | 0/1714 [00:00<?, ?it/s]
+  3%|▎         | 50/1714 [00:00<00:03, 496.39it/s]
+ 52%|█████▏    | 889/1714 [00:01<00:01, 560.61it/s]
+  3%|▎         | 50/1714 [00:00<00:03, 497.09it/s]
+  7%|▋         | 120/1714 [00:00<00:02, 614.34it/s]
+ 56%|█████▌    | 955/1714 [00:01<00:01, 585.60it/s]
+  0%|          | 0/1714 [00:00<?, ?it/s]
+  7%|▋         | 120/1714 [00:00<00:02, 613.40it/s]
+ 11%|█         | 187/1714 [00:00<00:02, 636.09it/s]
+ 60%|█████▉    | 1024/1714 [00:02<00:01, 613.73it/s]
+  3%|▎         | 51/1714 [00:00<00:03, 507.28it/s]
+ 11%|█         | 187/1714 [00:00<00:02, 636.70it/s]
+ 15%|█▍        | 252/1714 [00:00<00:02, 637.96it/s]
+ 64%|██████▍   | 1094/1714 [00:02<00:00, 636.44it/s]
+  7%|▋         | 120/1714 [00:00<00:02, 610.83it/s]
+ 15%|█▍        | 251/1714 [00:00<00:02, 630.02it/s]
+ 18%|█▊        | 316/1714 [00:00<00:02, 597.51it/s]
+ 68%|██████▊   | 1161/1714 [00:02<00:00, 616.86it/s]
+ 11%|█         | 187/1714 [00:00<00:02, 636.90it/s]
+ 18%|█▊        | 315/1714 [00:00<00:02, 597.45it/s]
+ 22%|██▏       | 385/1714 [00:00<00:02, 625.19it/s]
+ 72%|███████▏  | 1228/1714 [00:02<00:00, 631.40it/s]
+ 15%|█▍        | 253/1714 [00:00<00:02, 634.70it/s]
+ 22%|██▏       | 384/1714 [00:00<00:02, 624.93it/s]
+ 27%|██▋       | 455/1714 [00:00<00:01, 643.48it/s]
+ 76%|███████▌  | 1297/1714 [00:02<00:00, 647.34it/s]
+ 18%|█▊        | 317/1714 [00:00<00:02, 601.81it/s]
+ 26%|██▋       | 454/1714 [00:00<00:01, 645.06it/s]
+ 22%|██▏       | 385/1714 [00:00<00:02, 625.07it/s]
+ 80%|███████▉  | 1363/1714 [00:02<00:00, 453.95it/s]
+ 26%|██▋       | 454/1714 [00:00<00:01, 643.70it/s]
+ 83%|████████▎ | 1428/1714 [00:02<00:00, 496.98it/s]
+ 88%|████████▊ | 1501/1714 [00:02<00:00, 552.30it/s]
+ 30%|███       | 520/1714 [00:01<00:04, 288.98it/s]
+ 92%|█████████▏| 1569/1714 [00:03<00:00, 581.49it/s]
+ 30%|███       | 519/1714 [00:01<00:04, 287.23it/s]
+ 33%|███▎      | 569/1714 [00:01<00:03, 316.68it/s]
+ 96%|█████████▌| 1638/1714 [00:03<00:00, 609.97it/s]
+ 37%|███▋      | 628/1714 [00:01<00:02, 367.18it/s]
+ 33%|███▎      | 568/1714 [00:01<00:03, 313.69it/s]
+ 30%|███       | 519/1714 [00:01<00:04, 292.68it/s]
+ 99%|█████████▉| 1705/1714 [00:03<00:00, 626.13it/s]
+100%|██████████| 1714/1714 [00:03<00:00, 523.97it/s]
+
+ 41%|████      | 696/1714 [00:01<00:02, 432.49it/s]
+ 37%|███▋      | 627/1714 [00:01<00:02, 364.78it/s]
+ 33%|███▎      | 568/1714 [00:01<00:03, 316.62it/s]
+ 40%|████      | 691/1714 [00:01<00:02, 422.61it/s]
+ 44%|████▍     | 757/1714 [00:01<00:02, 471.01it/s]INFO 09-22 16:28:35 [importing.py:53] Triton module has been replaced with a placeholder.
+
+ 37%|███▋      | 627/1714 [00:01<00:02, 367.90it/s]
+ 44%|████▍     | 754/1714 [00:01<00:02, 469.74it/s]
+ 48%|████▊     | 831/1714 [00:01<00:01, 536.57it/s]
+ 40%|████      | 693/1714 [00:01<00:02, 429.45it/s]
+ 48%|████▊     | 825/1714 [00:01<00:01, 527.78it/s]
+ 53%|█████▎    | 901/1714 [00:01<00:01, 574.21it/s]INFO 09-22 16:28:35 [__init__.py:239] Automatically detected platform cuda.
+
+ 44%|████▍     | 756/1714 [00:01<00:02, 473.89it/s]
+ 52%|█████▏    | 897/1714 [00:01<00:01, 576.97it/s]
+ 57%|█████▋    | 969/1714 [00:01<00:01, 601.13it/s]
+ 48%|████▊     | 829/1714 [00:01<00:01, 536.11it/s]
+ 56%|█████▌    | 962/1714 [00:01<00:01, 590.55it/s]
+ 61%|██████    | 1037/1714 [00:02<00:01, 621.98it/s]
+ 52%|█████▏    | 899/1714 [00:01<00:01, 576.40it/s]
+ 60%|██████    | 1029/1714 [00:02<00:01, 611.00it/s]
+ 64%|██████▍   | 1103/1714 [00:02<00:00, 626.05it/s]
+ 56%|█████▌    | 963/1714 [00:01<00:01, 592.14it/s]
+ 64%|██████▍   | 1097/1714 [00:02<00:00, 627.78it/s]
+ 68%|██████▊   | 1169/1714 [00:02<00:00, 629.72it/s]
+ 60%|██████    | 1032/1714 [00:02<00:01, 617.68it/s]
+ 72%|███████▏  | 1234/1714 [00:02<00:00, 632.47it/s]
+ 68%|██████▊   | 1163/1714 [00:02<00:00, 622.88it/s]
+ 64%|██████▍   | 1098/1714 [00:02<00:00, 623.08it/s]
+ 76%|███████▌  | 1302/1714 [00:02<00:00, 645.81it/s]
+ 72%|███████▏  | 1228/1714 [00:02<00:00, 627.98it/s]
+ 68%|██████▊   | 1163/1714 [00:02<00:00, 618.39it/s]
+ 76%|███████▌  | 1295/1714 [00:02<00:00, 639.60it/s]
+ 72%|███████▏  | 1228/1714 [00:02<00:00, 625.44it/s]
+ 80%|███████▉  | 1368/1714 [00:02<00:00, 449.54it/s]
+ 75%|███████▌  | 1294/1714 [00:02<00:00, 634.40it/s]
+ 84%|████████▎ | 1432/1714 [00:02<00:00, 491.34it/s]
+ 79%|███████▉  | 1360/1714 [00:02<00:00, 445.76it/s]
+ 88%|████████▊ | 1503/1714 [00:02<00:00, 543.47it/s]
+ 83%|████████▎ | 1421/1714 [00:02<00:00, 481.65it/s]
+ 79%|███████▉  | 1359/1714 [00:02<00:00, 435.97it/s]
+ 91%|█████████▏| 1568/1714 [00:03<00:00, 570.67it/s]
+ 87%|████████▋ | 1492/1714 [00:02<00:00, 536.32it/s]
+ 83%|████████▎ | 1420/1714 [00:02<00:00, 473.00it/s]
+ 95%|█████████▌| 1636/1714 [00:03<00:00, 597.99it/s]
+ 91%|█████████ | 1558/1714 [00:03<00:00, 567.44it/s]
+ 87%|████████▋ | 1493/1714 [00:02<00:00, 534.06it/s]
+ 99%|█████████▉| 1703/1714 [00:03<00:00, 615.74it/s]
+ 95%|█████████▍| 1626/1714 [00:03<00:00, 596.07it/s]
+100%|██████████| 1714/1714 [00:03<00:00, 531.07it/s]
+
+ 91%|█████████ | 1560/1714 [00:03<00:00, 568.41it/s]
+ 99%|█████████▉| 1694/1714 [00:03<00:00, 617.56it/s]
+100%|██████████| 1714/1714 [00:03<00:00, 527.82it/s]
+INFO 09-22 16:28:37 [importing.py:53] Triton module has been replaced with a placeholder.
+
+ 95%|█████████▍| 1623/1714 [00:03<00:00, 583.05it/s]INFO 09-22 16:28:37 [importing.py:53] Triton module has been replaced with a placeholder.
+
+ 99%|█████████▊| 1690/1714 [00:03<00:00, 605.66it/s]
+100%|██████████| 1714/1714 [00:03<00:00, 527.58it/s]
+INFO 09-22 16:28:37 [__init__.py:239] Automatically detected platform cuda.
+INFO 09-22 16:28:37 [importing.py:53] Triton module has been replaced with a placeholder.
+INFO 09-22 16:28:37 [__init__.py:239] Automatically detected platform cuda.
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 09-22 16:28:37 [__init__.py:239] Automatically detected platform cuda.
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+`torch_dtype` is deprecated! Use `dtype` instead!
+INFO 09-22 16:28:46 [config.py:717] This model supports multiple tasks: {'classify', 'embed', 'score', 'reward', 'generate'}. Defaulting to 'generate'.
+INFO 09-22 16:28:46 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 09-22 16:28:46 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 09-22 16:28:48 [config.py:717] This model supports multiple tasks: {'reward', 'embed', 'generate', 'score', 'classify'}. Defaulting to 'generate'.
+INFO 09-22 16:28:48 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 09-22 16:28:48 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 09-22 16:28:48 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='[REDACTED_PATH]', speculative_config=None, tokenizer='[REDACTED_PATH]', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=44, served_model_name=[REDACTED_PATH], num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+INFO 09-22 16:28:48 [config.py:717] This model supports multiple tasks: {'score', 'reward', 'classify', 'generate', 'embed'}. Defaulting to 'generate'.
+INFO 09-22 16:28:48 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 09-22 16:28:48 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+WARNING 09-22 16:28:48 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7fa0a8abf190>
+INFO 09-22 16:28:48 [config.py:717] This model supports multiple tasks: {'classify', 'score', 'embed', 'reward', 'generate'}. Defaulting to 'generate'.
+INFO 09-22 16:28:48 [config.py:2003] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 09-22 16:28:48 [cuda.py:93] To see benefits of async output processing, enable CUDA graph. Since, enforce-eager is enabled, async output processor cannot be used
+INFO 09-22 16:28:49 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 09-22 16:28:49 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 09-22 16:28:49 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 09-22 16:28:49 [gpu_model_runner.py:1329] Starting to load model [REDACTED_PATH]
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.01it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.00it/s]
+
+INFO 09-22 16:28:49 [loader.py:458] Loading weights took 0.57 seconds
+INFO 09-22 16:28:50 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='[REDACTED_PATH]', speculative_config=None, tokenizer='[REDACTED_PATH]', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=43, served_model_name=[REDACTED_PATH], num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+INFO 09-22 16:28:50 [gpu_model_runner.py:1347] Model loading took 3.2166 GiB and 0.701006 seconds
+WARNING 09-22 16:28:50 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7ff1032d5f60>
+INFO 09-22 16:28:50 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='[REDACTED_PATH]', speculative_config=None, tokenizer='[REDACTED_PATH]', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=42, served_model_name=[REDACTED_PATH], num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 09-22 16:28:50 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7fd3da9d9f60>
+INFO 09-22 16:28:50 [core.py:58] Initializing a V1 LLM engine (v0.8.5.post1) with config: model='[REDACTED_PATH]', speculative_config=None, tokenizer='[REDACTED_PATH]', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, override_neuron_config=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=True, kv_cache_dtype=auto,  device_config=cuda, decoding_config=DecodingConfig(guided_decoding_backend='auto', reasoning_backend=None), observability_config=ObservabilityConfig(show_hidden_metrics=False, otlp_traces_endpoint=None, collect_model_forward_time=False, collect_model_execute_time=False), seed=45, served_model_name=[REDACTED_PATH], num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=False, disable_mm_preprocessor_cache=False, mm_processor_kwargs=None, pooler_config=None, compilation_config={"splitting_ops":[],"compile_sizes":[],"cudagraph_capture_sizes":[],"max_capture_size":0}
+WARNING 09-22 16:28:50 [utils.py:2522] Methods determine_num_available_blocks,device_config,get_cache_block_size_bytes,initialize_cache not implemented in <vllm.v1.worker.gpu_worker.Worker object at 0x7f98484e3190>
+INFO 09-22 16:28:51 [kv_cache_utils.py:634] GPU KV cache size: 605,104 tokens
+INFO 09-22 16:28:51 [kv_cache_utils.py:637] Maximum concurrency for 2,048 tokens per request: 295.46x
+INFO 09-22 16:28:51 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 09-22 16:28:51 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 09-22 16:28:51 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 09-22 16:28:51 [gpu_model_runner.py:1329] Starting to load model [REDACTED_PATH]
+INFO 09-22 16:28:51 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 09-22 16:28:51 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 09-22 16:28:51 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 09-22 16:28:51 [gpu_model_runner.py:1329] Starting to load model [REDACTED_PATH]
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+INFO 09-22 16:28:51 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.38 seconds
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+INFO 09-22 16:28:51 [core_client.py:439] Core engine process 0 ready.
+INFO 09-22 16:28:51 [parallel_state.py:1004] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0
+INFO 09-22 16:28:51 [cuda.py:221] Using Flash Attention backend on V1 engine.
+WARNING 09-22 16:28:51 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+INFO 09-22 16:28:51 [gpu_model_runner.py:1329] Starting to load model [REDACTED_PATH]
+
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.88it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  1.88it/s]
+
+INFO 09-22 16:28:51 [loader.py:458] Loading weights took 0.60 seconds
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.02it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.01it/s]
+
+INFO 09-22 16:28:52 [loader.py:458] Loading weights took 0.57 seconds
+INFO 09-22 16:28:52 [gpu_model_runner.py:1347] Model loading took 3.2166 GiB and 0.733371 seconds
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.02it/s]
+
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:00<00:00,  2.02it/s]
+
+INFO 09-22 16:28:52 [gpu_model_runner.py:1347] Model loading took 3.2166 GiB and 0.817334 seconds
+INFO 09-22 16:28:52 [loader.py:458] Loading weights took 0.57 seconds
+INFO 09-22 16:28:52 [gpu_model_runner.py:1347] Model loading took 3.2166 GiB and 0.699899 seconds
+INFO 09-22 16:28:53 [kv_cache_utils.py:634] GPU KV cache size: 605,104 tokens
+INFO 09-22 16:28:53 [kv_cache_utils.py:637] Maximum concurrency for 2,048 tokens per request: 295.46x
+INFO 09-22 16:28:53 [kv_cache_utils.py:634] GPU KV cache size: 605,104 tokens
+INFO 09-22 16:28:53 [kv_cache_utils.py:637] Maximum concurrency for 2,048 tokens per request: 295.46x
+INFO 09-22 16:28:53 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.15 seconds
+INFO 09-22 16:28:53 [core_client.py:439] Core engine process 0 ready.
+INFO 09-22 16:28:53 [kv_cache_utils.py:634] GPU KV cache size: 605,104 tokens
+INFO 09-22 16:28:53 [kv_cache_utils.py:637] Maximum concurrency for 2,048 tokens per request: 295.46x
+INFO 09-22 16:28:53 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.18 seconds
+INFO 09-22 16:28:53 [core_client.py:439] Core engine process 0 ready.
+
+CoT sampling (vLLM):   0%|          | 0/7 [00:00<?, ?it/s]INFO 09-22 16:28:53 [core.py:159] init engine (profile, create kv cache, warmup model) took 1.11 seconds
+INFO 09-22 16:28:53 [core_client.py:439] Core engine process 0 ready.
+
+CoT sampling (vLLM):  14%|█▍        | 1/7 [00:40<04:02, 40.37s/it]
+CoT sampling (vLLM):  29%|██▊       | 2/7 [01:20<03:21, 40.36s/it]
+CoT sampling (vLLM):  43%|████▎     | 3/7 [02:01<02:41, 40.42s/it]
+CoT sampling (vLLM):  57%|█████▋    | 4/7 [02:37<01:56, 38.82s/it]
+CoT sampling (vLLM):  71%|███████▏  | 5/7 [03:16<01:17, 38.68s/it]
+CoT sampling (vLLM):  86%|████████▌ | 6/7 [03:53<00:38, 38.16s/it]
+CoT sampling (vLLM): 100%|██████████| 7/7 [04:19<00:00, 34.43s/it]
+CoT sampling (vLLM): 100%|██████████| 7/7 [04:19<00:00, 37.13s/it]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+visit chunks beam=40:   0%|          | 0/2 [00:00<?, ?it/s]The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+visit chunks beam=40:  50%|█████     | 1/2 [03:03<03:03, 183.71s/it]
+visit chunks beam=40: 100%|██████████| 2/2 [05:00<00:00, 144.59s/it]
+visit chunks beam=40: 100%|██████████| 2/2 [05:00<00:00, 150.46s/it]
+
+visit chunks beam=40:   0%|          | 0/26 [00:00<?, ?it/s]
+visit chunks beam=40:   4%|▍         | 1/26 [03:11<1:19:52, 191.71s/it]
+visit chunks beam=40:   8%|▊         | 2/26 [06:16<1:15:10, 187.93s/it]
+visit chunks beam=40:  12%|█▏        | 3/26 [09:45<1:15:43, 197.53s/it]
+visit chunks beam=40:  15%|█▌        | 4/26 [12:57<1:11:36, 195.30s/it]
+visit chunks beam=40:  19%|█▉        | 5/26 [16:11<1:08:10, 194.78s/it]
+visit chunks beam=40:  23%|██▎       | 6/26 [20:47<1:14:08, 222.41s/it]
+visit chunks beam=40:  27%|██▋       | 7/26 [24:17<1:09:09, 218.42s/it]
+visit chunks beam=40:  31%|███       | 8/26 [27:26<1:02:39, 208.84s/it]
+visit chunks beam=40:  35%|███▍      | 9/26 [30:55<59:12, 208.99s/it]  
+visit chunks beam=40:  38%|███▊      | 10/26 [34:06<54:13, 203.33s/it]
+visit chunks beam=40:  42%|████▏     | 11/26 [37:00<48:38, 194.55s/it]
+visit chunks beam=40:  46%|████▌     | 12/26 [40:05<44:42, 191.62s/it]
+visit chunks beam=40:  50%|█████     | 13/26 [43:18<41:36, 192.04s/it]
+visit chunks beam=40:  54%|█████▍    | 14/26 [46:25<38:05, 190.49s/it]
+visit chunks beam=40:  58%|█████▊    | 15/26 [49:51<35:46, 195.10s/it]
+visit chunks beam=40:  62%|██████▏   | 16/26 [53:07<32:33, 195.33s/it]
+visit chunks beam=40:  65%|██████▌   | 17/26 [56:22<29:17, 195.31s/it]
+visit chunks beam=40:  69%|██████▉   | 18/26 [59:44<26:17, 197.24s/it]
+visit chunks beam=40:  73%|███████▎  | 19/26 [1:03:11<23:21, 200.14s/it]
+visit chunks beam=40:  77%|███████▋  | 20/26 [1:06:34<20:05, 200.92s/it]
+visit chunks beam=40:  81%|████████  | 21/26 [1:09:55<16:45, 201.13s/it]
+visit chunks beam=40:  85%|████████▍ | 22/26 [1:12:49<12:51, 192.94s/it]
+visit chunks beam=40:  88%|████████▊ | 23/26 [1:16:07<09:43, 194.47s/it]
+visit chunks beam=40:  92%|█████████▏| 24/26 [1:19:10<06:21, 190.96s/it]
+visit chunks beam=40:  96%|█████████▌| 25/26 [1:22:20<03:10, 190.62s/it]
+visit chunks beam=40: 100%|██████████| 26/26 [1:23:07<00:00, 147.64s/it]
+visit chunks beam=40: 100%|██████████| 26/26 [1:23:07<00:00, 191.83s/it]
+{
+  "test": {
+    "logsumexp": {
+      "recall@10": 0.22552890505989676,
+      "recall@20": 0.30192654333199836,
+      "recall@30": 0.353819223517058,
+      "recall@40": 0.39493760845967724,
+      "oracle_cardinality_weighted_f1": 0.196216343225057,
+      "visit_count": 1714,
+      "CC": 0,
+      "gt_cardinality": {
+        "min": 1,
+        "max": 39,
+        "mean": 15.263127187864644,
+        "median": 14.0
+      },
+      "collision_impact": {
+        "unrecoverable_gt_occurrences": 11,
+        "affected_visit_count": 11,
+        "affected_sample_ids": [
+          "mimic3:test:000008",
+          "mimic3:test:000147",
+          "mimic3:test:000185",
+          "mimic3:test:000265",
+          "mimic3:test:000339",
+          "mimic3:test:000482",
+          "mimic3:test:000718",
+          "mimic3:test:000724",
+          "mimic3:test:000739",
+          "mimic3:test:001072",
+          "mimic3:test:001325"
+        ]
+      }
+    },
+    "rrf": {
+      "recall@10": 0.21730200585347068,
+      "recall@20": 0.29363049749558484,
+      "recall@30": 0.3466920052935895,
+      "recall@40": 0.38874396499032404,
+      "oracle_cardinality_weighted_f1": 0.18884626093027387,
+      "visit_count": 1714,
+      "CC": 0,
+      "gt_cardinality": {
+        "min": 1,
+        "max": 39,
+        "mean": 15.263127187864644,
+        "median": 14.0
+      },
+      "collision_impact": {
+        "unrecoverable_gt_occurrences": 11,
+        "affected_visit_count": 11,
+        "affected_sample_ids": [
+          "mimic3:test:000008",
+          "mimic3:test:000147",
+          "mimic3:test:000185",
+          "mimic3:test:000265",
+          "mimic3:test:000339",
+          "mimic3:test:000482",
+          "mimic3:test:000718",
+          "mimic3:test:000724",
+          "mimic3:test:000739",
+          "mimic3:test:001072",
+          "mimic3:test:001325"
+        ]
+      }
+    },
+    "rrf1_history": {
+      "recall@10": 0.2700660311825656,
+      "recall@20": 0.35105549218972715,
+      "recall@30": 0.3922221769986924,
+      "recall@40": 0.4205954357917512,
+      "oracle_cardinality_weighted_f1": 0.2629139231618574,
+      "visit_count": 1714,
+      "CC": 0,
+      "gt_cardinality": {
+        "min": 1,
+        "max": 39,
+        "mean": 15.263127187864644,
+        "median": 14.0
+      },
+      "collision_impact": {
+        "unrecoverable_gt_occurrences": 11,
+        "affected_visit_count": 11,
+        "affected_sample_ids": [
+          "mimic3:test:000008",
+          "mimic3:test:000147",
+          "mimic3:test:000185",
+          "mimic3:test:000265",
+          "mimic3:test:000339",
+          "mimic3:test:000482",
+          "mimic3:test:000718",
+          "mimic3:test:000724",
+          "mimic3:test:000739",
+          "mimic3:test:001072",
+          "mimic3:test:001325"
+        ]
+      }
+    },
+    "shared_diagnostics": {
+      "visit_count": 1714,
+      "total_cot_rollout_count": 27424,
+      "unique_cot_count": 27424,
+      "duplicate_cot_count": 0,
+      "cot_duplicate_rate": 0.0,
+      "unique_cots_per_visit": {
+        "min": 16,
+        "max": 16,
+        "mean": 16.0,
+        "median": 16.0
+      },
+      "cot_tokens": {
+        "min": 0,
+        "max": 1022,
+        "mean": 359.5996572345391,
+        "median": 353.0
+      },
+      "cot_format": {
+        "forced_close_count": 18,
+        "forced_open_count": 3,
+        "empty_count": 1,
+        "repeated_open_tag_count": 8
+      },
+      "beam_width_usage": {
+        "40": 1714
+      },
+      "adaptive_visit_count": 0,
+      "raw_candidate_count": 1096960,
+      "unique_candidate_count": 137526,
+      "cross_cot_duplicate_candidate_count": 959434,
+      "candidate_dedup_rate": 0.8746298862310385,
+      "fusion_support_histogram": {
+        "1": 31529,
+        "2": 12692,
+        "3": 8063,
+        "4": 6049,
+        "5": 4874,
+        "6": 4239,
+        "7": 4041,
+        "8": 3674,
+        "9": 3635,
+        "10": 3548,
+        "11": 3561,
+        "12": 3982,
+        "13": 4450,
+        "14": 5662,
+        "15": 8521,
+        "16": 29006
+      },
+      "beam_execution": {
+        "beam_call_rollout_count": 27424,
+        "invalid_candidate_count": 0,
+        "duplicate_beam_count": 0,
+        "local_candidate_shortage_count": 0,
+        "model_generate_batch_count": 6856,
+        "chunk_count": 112,
+        "max_cuda_allocated_bytes": 58121031168,
+        "max_cuda_reserved_bytes": 60410560512
+      },
+      "stage_diagnostics": {
+        "40": {
+          "beam_call_rollout_count": 27424,
+          "invalid_candidate_count": 0,
+          "duplicate_beam_count": 0,
+          "local_candidate_shortage_count": 0,
+          "model_generate_batch_count": 6856,
+          "chunk_count": 112,
+          "max_cuda_allocated_bytes": 58121031168,
+          "max_cuda_reserved_bytes": 60410560512,
+          "configured_beam_batch_size": 4,
+          "effective_beam_batch_size": 4,
+          "beam_hypothesis_budget": 160,
+          "beam_width": 40,
+          "per_rank": [
+            {
+              "rank": 0,
+              "input_visit_count": 429,
+              "completed_visit_count": 429,
+              "pending_visit_count": 0,
+              "beam_call_rollout_count": 6864,
+              "beam_hypothesis_budget": 160,
+              "beam_width": 40,
+              "chunk_count": 28,
+              "configured_beam_batch_size": 4,
+              "duplicate_beam_count": 0,
+              "effective_beam_batch_size": 4,
+              "invalid_candidate_count": 0,
+              "local_candidate_shortage_count": 0,
+              "max_cuda_allocated_bytes": 47216239616,
+              "max_cuda_reserved_bytes": 49064968192,
+              "model_generate_batch_count": 1716
+            },
+            {
+              "rank": 1,
+              "input_visit_count": 429,
+              "completed_visit_count": 429,
+              "pending_visit_count": 0,
+              "beam_call_rollout_count": 6864,
+              "beam_hypothesis_budget": 160,
+              "beam_width": 40,
+              "chunk_count": 28,
+              "configured_beam_batch_size": 4,
+              "duplicate_beam_count": 0,
+              "effective_beam_batch_size": 4,
+              "invalid_candidate_count": 0,
+              "local_candidate_shortage_count": 0,
+              "max_cuda_allocated_bytes": 47628387328,
+              "max_cuda_reserved_bytes": 49442455552,
+              "model_generate_batch_count": 1716
+            },
+            {
+              "rank": 2,
+              "input_visit_count": 428,
+              "completed_visit_count": 428,
+              "pending_visit_count": 0,
+              "beam_call_rollout_count": 6848,
+              "beam_hypothesis_budget": 160,
+              "beam_width": 40,
+              "chunk_count": 28,
+              "configured_beam_batch_size": 4,
+              "duplicate_beam_count": 0,
+              "effective_beam_batch_size": 4,
+              "invalid_candidate_count": 0,
+              "local_candidate_shortage_count": 0,
+              "max_cuda_allocated_bytes": 58121031168,
+              "max_cuda_reserved_bytes": 60410560512,
+              "model_generate_batch_count": 1712
+            },
+            {
+              "rank": 3,
+              "input_visit_count": 428,
+              "completed_visit_count": 428,
+              "pending_visit_count": 0,
+              "beam_call_rollout_count": 6848,
+              "beam_hypothesis_budget": 160,
+              "beam_width": 40,
+              "chunk_count": 28,
+              "configured_beam_batch_size": 4,
+              "duplicate_beam_count": 0,
+              "effective_beam_batch_size": 4,
+              "invalid_candidate_count": 0,
+              "local_candidate_shortage_count": 0,
+              "max_cuda_allocated_bytes": 47518474752,
+              "max_cuda_reserved_bytes": 49379540992,
+              "model_generate_batch_count": 1712
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+LogSumExp rank-list saved to [REDACTED_PATH]
+RRF rank-list saved to [REDACTED_PATH]
+RRF1 + history rank-list saved to [REDACTED_PATH]
+rollout audit saved to [REDACTED_PATH]
+stage records saved under [REDACTED_PATH]

@@ -1,0 +1,21 @@
+# Install on the same CUDA/PyTorch stack as requirements-ehr.txt.
+# GPU wheel versions for vLLM and flash-attn depend on the host.
+ray[default]
+vllm
+flash-attn
+hydra-core
+omegaconf
+torchdata
+tensordict
+codetiming
+einops
+safetensors
+aiohttp
+cachetools
+fastapi
+msgspec
+openai
+psutil
+pydantic
+pyzmq
+uvicorn
