@@ -11,8 +11,6 @@ CARing predicts the unordered set of diagnoses at a patient's next visit from lo
 
 ![Overview of the CARing framework](framework.png)
 
-[View the framework diagram as a PDF](framework.pdf).
-
 - **Medical Semantic IDs (SIDs):** Disease names and ICD ontology paths are encoded into compact, compositional tokens using residual quantization.
 - **Clinical grounding and reasoning:** Six alignment tasks connect SIDs with diagnosis names and patient histories. Teacher-generated clinical narratives and reasoning activation train the model to reason before predicting a SID.
 - **Diagnosis coverage:** Visit-level reinforcement learning rewards distinct correct diagnoses across sampled reasoning paths, while multi-positive supervision also trains on correct diagnoses absent from those samples.
